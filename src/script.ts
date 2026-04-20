@@ -13,6 +13,10 @@ const gui = new GUI()
 // Canvas
 const canvas = document.querySelector('canvas.webgl')
 
+if (!canvas) {
+    throw new Error('Canvas with class "webgl" was not found')
+}
+
 // Scene
 const scene = new THREE.Scene();
 
