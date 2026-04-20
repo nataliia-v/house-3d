@@ -3,7 +3,6 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { Timer } from 'three/addons/misc/Timer.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import GUI from 'lil-gui';
-import { texture } from 'three/tsl';
 
 /**
  * Base
@@ -92,12 +91,10 @@ wallColorTexture.colorSpace = THREE.SRGBColorSpace;
   // Roof
 
 const roofColorTexture = textureLoader.load('./roof/clay_roof_tiles_03_diff_1k.jpg');
-const roofARMTexture = textureLoader.load('./roof/clay_roof_04_arm_1k.jpg');
-const roofNormalTexture = textureLoader.load('./roof/clay_roof_04_nor_gl_1k.jpg');
+const roofARMTexture = textureLoader.load('./roof/clay_roof_tiles_03_arm_1k.jpg');
+const roofNormalTexture = textureLoader.load('./roof/clay_roof_tiles_03_nor_gl_1k.jpg');
 
 roofColorTexture.colorSpace = THREE.SRGBColorSpace;
-roofARMTexture.colorSpace = THREE.SRGBColorSpace;
-roofNormalTexture.colorSpace = THREE.SRGBColorSpace;
 
   roofColorTexture.repeat.set(3,3);
   roofNormalTexture.repeat.set(3,3);
@@ -282,19 +279,27 @@ gltfRealisticBushLoader.load(
  * Lights
  */
 // Ambient light
-const ambientLight = new THREE.AmbientLight('#ffffff', 0.5)
+const ambientLight = new THREE.AmbientLight('#86cdff', 0.275)
 scene.add(ambientLight)
 
 // Directional light
-const directionalLight = new THREE.DirectionalLight('#ffffff', 1.5)
+const directionalLight = new THREE.DirectionalLight('#86cdff', 1)
 directionalLight.position.set(3, 2, -8);
 scene.add(directionalLight)
 
 gui.add(directionalLight, 'intensity').min(0).max(10).step(0.001).name('Directional Light Intensity');
 
-const fillLight = new THREE.DirectionalLight('#b9d5ff', 0.5)
-fillLight.position.set(-3, 2, 8)
-scene.add(fillLight)
+// Door light
+const doorLight = new THREE.PointLight('#ff7d46', 5)
+doorLight.position.set(0, 2.2, 2.5)
+house.add(doorLight)
+
+// Ghost lights
+const ghost1 = new THREE.PointLight('#8800ff', 6)
+const ghost2 = new THREE.PointLight('#ff0088', 6)
+const ghost3 = new THREE.PointLight('#ff0000', 6)
+scene.add(ghost1, ghost2, ghost3)
+
 
 /**
  * Sizes
@@ -331,7 +336,9 @@ scene.add(camera)
 
 // Controls
 const controls = new OrbitControls(camera, canvas)
-controls.enableDamping = true
+controls.enableDamping = true;
+controls.target.set(0, 1.5, 0)
+
 
 /**
  * Renderer
@@ -352,6 +359,22 @@ const tick = () =>
     // Timer
     timer.update()
     const elapsedTime = timer.getElapsed()
+
+    // Ghost lights animation
+    const ghost1Angle = elapsedTime * 0.5
+    ghost1.position.x = Math.cos(ghost1Angle) * 4
+    ghost1.position.z = Math.sin(ghost1Angle) * 4
+    ghost1.position.y = Math.sin(ghost1Angle) * Math.sin(ghost1Angle * 2.34) * Math.sin(ghost1Angle * 3.45)
+
+    const ghost2Angle = - elapsedTime * 0.38
+    ghost2.position.x = Math.cos(ghost2Angle) * 5
+    ghost2.position.z = Math.sin(ghost2Angle) * 5
+    ghost2.position.y = Math.sin(ghost2Angle) * Math.sin(ghost2Angle * 2.34) * Math.sin(ghost2Angle * 3.45)
+
+    const ghost3Angle = elapsedTime * 0.23
+    ghost3.position.x = Math.cos(ghost3Angle) * 6
+    ghost3.position.z = Math.sin(ghost3Angle) * 6
+    ghost3.position.y = Math.sin(ghost3Angle) * Math.sin(ghost3Angle * 2.34) * Math.sin(ghost3Angle * 3.45)
 
     // Update controls
     controls.update()
