@@ -204,7 +204,7 @@ house.add(door);
 const gltfLoader = new GLTFLoader();
 
 gltfLoader.load(
-    '/models/low_poly_bush_forsythia.glb',
+    `${import.meta.env.BASE_URL}models/low_poly_bush_forsythia.glb`,
     (gltf) =>
     {
         const bush = gltf.scene
@@ -228,7 +228,7 @@ gltfLoader.load(
  */
 
 gltfLoader.load(
-    '/models/rose_bush.glb',
+    `${import.meta.env.BASE_URL}models/rose_bush.glb`,
     (gltf) =>
     {
         const bush = gltf.scene
@@ -254,7 +254,7 @@ gltfLoader.load(
 const gltfRealisticBushLoader = new GLTFLoader();
 
 gltfRealisticBushLoader.load(
-    '/models/photorealistic_bush.glb',
+    `${import.meta.env.BASE_URL}models/photorealistic_bush.glb`,
     (gltf) =>
     {
         const bush = gltf.scene
